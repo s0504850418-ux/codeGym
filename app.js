@@ -13,4 +13,4 @@ app.listen(port,()=>{// פונקציה שרצה לאחר שהשרת התחיל �
 
 
 const router=require('./router')//ייבוא הקובץ ruuter.js
-app.use(router)//שימוש בראוטר
+app.use(router)//שימוש בראוטרapp.use(routerquestions)//שימוש בראוטר
