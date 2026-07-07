@@ -58,21 +58,7 @@ const questions = [
         explanation: "Express הוא Framework שמקל על בניית שרתי HTTP ב-Node.js."
     },
 
-    {
-        id: 5,
-        category: "Express",
-        level: 1,
-        type: "multiple-choice",
-        question: "באיזה אובייקט משתמשים כדי להחזיר תשובה ללקוח?",
-        options: [
-            "req",
-            "res",
-            "router",
-            "app"
-        ],
-        correctAnswer: "res",
-        explanation: "האובייקט res אחראי על שליחת תשובה ללקוח."
-    },
+    
 
 
      {
@@ -154,7 +140,24 @@ const questions = [
         explanation: "Middleware מאפשר לבצע אימות, ולידציה, לוגים ועוד לפני המשך הטיפול בבקשה."
     },
 
-    {
+    // {
+    //     id: 10,
+    //     category: "Architecture",
+    //     level: 2,
+    //     type: "multiple-choice",
+    //     question: "למה נהוג להפריד בין Router ל-Controller?",
+    //     options: [
+    //         "כדי שהקוד יהיה מסודר וקל לתחזוקה",
+    //         "כדי שהשרת יעבוד מהר יותר",
+    //         "כדי לחסוך זיכרון",
+    //         "אין לכך סיבה מיוחדת"
+    //     ],
+    //     correctAnswer: "כדי שהקוד יהיה מסודר וקל לתחזוקה",
+    //     explanation: "Router אחראי על ניתוב הבקשות, ו-Controller אחראי על הלוגיקה העסקית."
+    // }
+
+
+ {
         id: 10,
         category: "Architecture",
         level: 2,
@@ -169,6 +172,8 @@ const questions = [
         correctAnswer: "כדי שהקוד יהיה מסודר וקל לתחזוקה",
         explanation: "Router אחראי על ניתוב הבקשות, ו-Controller אחראי על הלוגיקה העסקית."
     }
+
+
 ];
 
 module.exports = questions;

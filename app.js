@@ -4,13 +4,15 @@ const port=5050;//הגדרת פורט
 app.listen(port,()=>{// פונקציה שרצה לאחר שהשרת התחיל להאזין בהצלחה
     console.log('server is up')
 });
+const routercontroller=require('./routes/questions')//ייבוא הקובץ question.js
 
 
 
 
 
+//  const router=require('./router')//ייבוא הקובץ ruuter.js
+//  app.use(router)//שימוש בראוטר
 
+app.use(express.json());
 
-
-const router=require('./router')//ייבוא הקובץ ruuter.js
-app.use(router)//שימוש בראוטרapp.use(routerquestions)//שימוש בראוטר
+app.use('/questions', routercontroller)//שימוש בראוטר
