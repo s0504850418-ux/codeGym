@@ -6,7 +6,11 @@ const app=express();//יצירת מופע של אקספרס
 
 const connectDB = require('./config/db');//ייבוא הקובץ db.js
 
-const routercontroller=require('./routes/questions')//ייבוא הקובץ question.js
+const questionscontroller=require('./routes/questions')//ייבוא הקובץ question.js
+
+const categoryscontroller=require('./routes/categorys')//ייבוא הקובץ question.js
+
+const levelcontroller=require('./routes/level')//ייבוא הקובץ question.js
 
 const port=5050;//הגדרת פורט
 
@@ -14,7 +18,9 @@ app.use(express.json());//הגדרת פורמט הנתונים שהשרת יקב
 
 connectDB();//חיבור למסד הנתונים
 
-app.use('/questions', routercontroller)//שימוש בראוטר
+app.use('/questions', questionscontroller)//שימוש בראוטר
+app.use('/categorys', categoryscontroller)//שימוש בראוטר
+app.use('/level', levelcontroller)//שימוש בראוטר
 
 
 app.listen(port,()=>{// פונקציה שרצה לאחר שהשרת התחיל להאזין בהצלחה

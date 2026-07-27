@@ -1,7 +1,4 @@
-// const questionscontroller=require('../questions')//ייבוא הקובץ question.js
-
-const Questionschema = require('../modoels/questions')//ייבוא הקובץ question.js
-
+const Questionschema = require('../models/questions')//ייבוא הסכמה של של השאלות 
 
 module.exports = {
 
@@ -47,34 +44,69 @@ module.exports = {
         }
     },
 
-    update: async (req, res) => {//הגדרת ראוט שמעדכן שאלה לפי מספר id
+    update: async (req, res) => {//הגדרת ר
         try {
-            const id = Number(req.params.id);//
+            const id = Number(req.params.id);//הגד
             const data = req.body;
-            const updateQuestion = await Questionschema.findOneAndUpdate({ id }, data)
-            if (updateQuestion != null) {
-                return res.status(200).json({ message: 'update Question' })
+            const fields = Object.keys(data);
+            if (fields.length == 0) {
+                return res.status(400).json({ message: "body is empty" });
             }
-            else {
-                return res.status(404).json('not found')
+            const allowedFields = ["type", "question", "options", "correctAnswer", "explanation"];
+            for (let i = 0; i < fields.length; i++) {
+                const field = fields[i];
+                if (!allowedFields.includes(field)) {
+                    return res.status(409).json({ message: `${field} cannot be updated` });
+                }
+                if (data[field] == undefined || data[field] == null || data[field] == "") {
+                    return res.status(400).json({ message: `${field} is missing` });
+                }
+                if (typeof data[field] === "string") {
+                    if (data[field].trim() === "") {
+                        return res.status(400).json({ message: `${field} cannot be empty` });
+                    }
+                }
             }
+            const updatedQuestion = await Questionschema.findOneAndUpdate({ id }, data,);
+            if (updatedQuestion == null) {
+                return res.status(404).json({ message: "question not found" });
+            }
+            return res.status(200).json(updatedQuestion);
         }
         catch (error) {
-            return res.status(500).json({ message: 'Server error' });
+            return res.status(500).json({ message: "server error" });
         }
     },
 
     add: async (req, res) => {//הגדרת ראוט שמוסיף שאלה חדשה למערך
         try {
             const data = req.body;
-            const addquestion = await Questionschema.findOne({id:data.id });
+            const fields = ["id", "cid", "lid", "type", "question", "options", "correctAnswer", "explanation"];
+            const allowedFields = ["id", "cid", "lid", "type", "question", "options", "correctAnswer", "explanation"];
+            for (let i = 0; i < fields.length; i++) {
+                let field = fields[i]
+                if (!data[field]) {
+                    return res.status(400).json(field + " is missing!")
+                }
+                if (typeof data[field] === "string") {
+                    if (data[field].trim() === "") {
+                        return res.status(400).json({ message: `${field} cannot be empty` });
+                    }
+                }
+            }
+            const Userfields = Object.keys(data)
+            for (let i = 0; i < Userfields.length; i++) {
+                let field = Userfields[i]
+                if (!allowedFields.includes(field)) {
+                    return res.status(409).json({ message: `${field} is not a valid field` });
+                }
+            }
+            const addquestion = await Questionschema.findOne({ id: data.id });
             if (addquestion != null) {
-                return res.status(200).json({ msg: 'User Already Exist' });
+                return res.status(409).json({ msg: 'Question Already Exist' });
             }
-            else {
-                const neuQuestion = await Questionschema.create(data)
-                return res.status(201).json("is adit");
-            }
+            const neuQuestion = await Questionschema.create(data)
+            return res.status(201).json("is adit");
         }
         catch (error) {
             return res.status(500).json({ message: 'Server error' });
