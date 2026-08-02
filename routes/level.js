@@ -1,15 +1,17 @@
 const router=require('express').Router();
 
+const auth=require('../middleware/auth');
+
 const levelController=require('../controller/level');
 
 router.get('/',levelController.getAll);
 
 router.get('/:lid',levelController.getByid);
 
-router.delete('/:lid',levelController.delete);
+router.delete('/:lid',auth ,levelController.delete);
 
-router.put('/:lid',levelController.Update);
+router.put('/:lid',auth,levelController.Update);
 
-router.post('/',levelController.add);
+router.post('/',auth,levelController.add);
 
 module.exports=router;

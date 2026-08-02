@@ -1,0 +1,37 @@
+רשימת פעולות מדויקת, לפי הסדר הכרונולוגי שבו בפועל בוצעו:
+
+npm install bcrypt jsonwebtoken
+יצירת models/user.js — סכמה עם email, password, name (בהתחלה עם באג mongoose.Mongoose.Schema, תוקן ל-mongoose.Schema)
+הוספת unique: true על שדה email בסכמה
+יצירת controller/register.js, פונקציית register:
+קריאת req.body לתוך data
+לולאת ולידציה — שדות חסרים (email/password/name)
+לולאת ולידציה — שדות לא מורשים
+findOne({email}) לבדיקת כפילות
+bcrypt.hash על הסיסמה
+החזרת הערך המגובב לתוך data
+create(data), החזרת 201
+יצירת routes/user.js — router.post('/', usercontroller.register)
+חיווט ב-app.js — require('./routes/user') + app.use('/register', usercontroller)
+בדיקה ב-Postman — POST /register הצליח, 201
+שינוי שם controller/register.js → controller/users.js, שינוי שם השדה password → hashPassword (בסכמה ובלוגיקה), עדכון ה-require ב-routes/user.js
+הוספת פונקציית login בתוך controller/users.js:
+ולידציית שדות (email, hashPassword)
+findOne({email}) — אם לא נמצא, 401
+bcrypt.compare(data.hashPassword, loginuser.hashPassword)
+אם לא תואם, 401
+אם תואם — jwt.sign({id: loginuser.id}, process.env.JWT_SECRET, {expiresIn:'1h'}), החזרת 200 עם הטוקן
+עדכון routes/user.js — נתיב register שונה ל-/register, נוספה שורה router.post('/login', usercontroller.login)
+עדכון app.js — mount שונה מ-/register ל-/user
+בדיקה ב-Postman — POST /user/login החזיר טוקן אמיתי
+יצירת middleware/auth.js:
+require('jsonwebtoken')
+פונקציית auth(req, res, next)
+קריאת req.headers.authorization, אם חסר → 401
+.split(' ')[1] לחילוץ הטוקן
+jwt.verify בתוך try/catch
+הצלחה: req.user = decoded, next()
+כישלון: 401
+module.exports = auth
+הוספת auth כארגומנט שני ל-add/update/delete ב-routes/categorys.js, routes/level.js, routes/questions.js (כולל require('../middleware/auth') בכל קובץ)
+בדיקה ב-Postman: בלי טוקן → 401, טוקן שגוי → 401, טוקן תקין → הצלחה, GET בלי טוקן → עדיין פתוח

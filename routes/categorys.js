@@ -1,15 +1,17 @@
 const router=require('express').Router();
 
+const auth=require('../middleware/auth');
+
 const categoryController=require('../controller/categorys');
 
 router.get('/',categoryController.getAll);
 
 router.get('/:cid',categoryController.getByid);
 
-router.delete('/:cid',categoryController.delete);
+router.delete('/:cid',auth,categoryController.delete);
 
-router.put('/:cid',categoryController.update);
+router.put('/:cid',auth,categoryController.update);
 
-router.post('/',categoryController.add)
+router.post('/',auth,categoryController.add)
 
 module.exports=router;
